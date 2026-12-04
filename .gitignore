@@ -24,6 +24,8 @@
 *.njsproj
 *.sln
 *.ps1
+!/scripts/Build-ArnisGpu.ps1
+!/scripts/Run-ArnisGpu.ps1
 
 # System files
 .DS_Store

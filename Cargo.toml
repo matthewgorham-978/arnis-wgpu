@@ -10,6 +10,11 @@ repository = "https://github.com/louis-e/arnis"
 license = "Apache-2.0"
 readme = "README.md"
 
+[workspace]
+members = ["crates/arnis-gpu"]
+default-members = ["."]
+resolver = "2"
+
 [profile.release]
 lto = "thin"
 overflow-checks = true
@@ -17,12 +22,15 @@ overflow-checks = true
 [features]
 default = ["gui"]
 gui = ["tauri", "tauri-plugin-log", "tauri-plugin-shell", "tokio", "rfd", "tauri-build", "trash", "webkit2gtk"]
+# Optional Vulkan compute. CPU-only builds do not compile wgpu.
+gpu = ["dep:arnis-gpu"]
 
 [build-dependencies]
 # The explicit `features = []` on tauri and tauri-build keeps `cargo tauri build` from rewriting them, which marked Linux release hashes -dirty.
 tauri-build = { version = "2", optional = true, features = [] }
 
 [dependencies]
+arnis-gpu = { path = "crates/arnis-gpu", optional = true }
 base64 = "0.22.1"
 bytes = "1"
 byteorder = "1.5"
