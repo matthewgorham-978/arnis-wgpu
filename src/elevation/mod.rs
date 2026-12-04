@@ -1,5 +1,7 @@
 pub mod cache;
 mod detail;
+#[cfg(feature = "gpu")]
+mod gpu;
 pub mod peaks;
 pub mod postprocess;
 pub mod provider;

@@ -1,5 +1,10 @@
 <img src="assets/git/banner.png" width="100%" alt="Banner">
 
+This experimental fork adds optional Vulkan terrain smoothing, including support
+for AMD Radeon GPUs. See [GPU build, validation and benchmarks](GPU.md). Enable
+it with `--features gpu`; normal builds retain the existing CPU path. Performance
+on an RX 9070 XT still needs measurement on that hardware.
+
 # Arnis [![CI Build Status](https://github.com/louis-e/arnis/actions/workflows/ci-build.yml/badge.svg)](https://github.com/louis-e/arnis/actions) [<img alt="GitHub Release" src="https://img.shields.io/github/v/release/louis-e/arnis" />](https://github.com/louis-e/arnis/releases) [<img alt="GitHub Downloads (all assets, all releases" src="https://img.shields.io/github/downloads/louis-e/arnis/total" />](https://github.com/louis-e/arnis/releases) [![Download here](https://img.shields.io/badge/Download-here-green)](https://github.com/louis-e/arnis/releases) [![Discord](https://img.shields.io/discord/1326192999738249267?label=Discord&color=%237289da)](https://discord.gg/mA2g69Fhxq)
 
 Arnis creates complex and accurate Minecraft Java Edition (1.21.4+), Bedrock Edition, Luanti (Minetest) and Hytale worlds that reflect real-world geography, topography, and architecture.

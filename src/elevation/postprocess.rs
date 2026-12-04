@@ -2065,14 +2065,28 @@ fn smooth_built_up_gaussian(
         return;
     }
 
-    let total_influenced = blend_built_up_blur(
-        heights,
-        lc_grid,
-        is_water_surface,
-        sigma_cells,
-        SMOOTH_BAND_ROWS,
-        report,
-    );
+    // If a late GPU batch fails, the CPU starts again with the untouched grid.
+    // Keep the progress bar monotone during that retry.
+    let progress = std::cell::Cell::new(0.0_f64);
+    let report = |fraction: f64| {
+        progress.set(progress.get().max(fraction));
+        report(progress.get());
+    };
+    #[cfg(feature = "gpu")]
+    let accelerated =
+        super::gpu::try_blend(heights, lc_grid, is_water_surface, sigma_cells, &report);
+    #[cfg(not(feature = "gpu"))]
+    let accelerated: Option<usize> = None;
+    let total_influenced = accelerated.unwrap_or_else(|| {
+        blend_built_up_blur(
+            heights,
+            lc_grid,
+            is_water_surface,
+            sigma_cells,
+            SMOOTH_BAND_ROWS,
+            &report,
+        )
+    });
 
     eprintln!(
         "Land cover repair: built-up Gaussian smoothing σ={:.2} cells applied to {} built-up + feathered cells ({} core built-up cells)",
@@ -3321,6 +3335,10 @@ pub fn scale_to_minecraft_in_place(
 
     affine
 }
+
+#[cfg(all(test, feature = "gpu"))]
+#[path = "gpu_tests.rs"]
+mod gpu_tests;
 
 #[cfg(test)]
 mod mask_blur_tests {
