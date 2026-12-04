@@ -216,6 +216,9 @@ fn gpu_terrain_matches_cpu() {
 
 #[test]
 #[ignore = "run in release mode on the target GPU to measure real performance"]
+// Keep debug builds valid, but reject misleading timings if this ignored
+// benchmark is explicitly invoked without --release.
+#[allow(clippy::assertions_on_constants)]
 fn gpu_terrain_benchmark() {
     assert!(!cfg!(debug_assertions), "run this benchmark with --release");
     let size: usize = std::env::var("ARNIS_GPU_BENCH_SIZE")
